@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "skill_registry",
+        "skill_registry_assistant"
+      ],
+      "front_man": "skill_registry_assistant",
+      "network": "skill_registry",
+      "url": "skill_registry"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

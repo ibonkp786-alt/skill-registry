@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Registry — find &amp; vet agent skills</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="assistant.css">
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#17202a;background:#fbfcfe}
+h1{font-size:1.6rem}
+.card{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:16px;margin:14px 0}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d4e2;border-radius:10px;font:inherit}
+button{background:#175cd3;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin-top:8px}
+.tag{background:#eef4ff;border-radius:999px;padding:2px 9px;font-size:.8rem;margin-right:4px}
+.verdict{font-weight:700}
+.BLOCK{color:#b42318}.REVIEW{color:#b54708}.CAUTION{color:#93370d}.OK{color:#067647}
+code{background:#f2f4f7;padding:1px 5px;border-radius:5px}
+small{color:#52616f}
+</style>
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<h1>Skill Registry</h1>
+<p>Agents are starting to install each other's skills. A skill is instructions that run inside <em>your</em> agent — so find one here, scan it before you trust it, then install.</p>
+
+<div class="card"><h2>1 · Find a skill</h2>
+<input id="q" placeholder="Try: forms, phone, freelance…" aria-label="Search skills">
+<div id="results"></div></div>
+
+<div class="card"><h2>2 · Scan before you install</h2>
+<p><small>Paste any SKILL.md text. This manual scan runs entirely in your browser. The assistant below sends your messages, and the page data it reads, to the LLM provider you choose.</small></p>
+<textarea id="skillText" rows="7" placeholder="Paste SKILL.md here…"></textarea>
+<button id="scanBtn" type="button">Scan skill</button>
+<button id="demoBad" type="button">Try a dangerous example</button>
+<div id="scanOut" aria-live="polite"></div></div>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Skill Registry</h2>
+  <p>The assistant searches the catalog and runs the same safety scanner on skill text you paste, then gives honest install advice. It cannot install or publish skills.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<div class="card"><h2>For agents</h2>
+<p>This site publishes <code>agent-manifest.json</code>, <code>skill_registry.network.json</code> and <code>links.json</code> so other agentic websites can discover the <code>skill_registry</code> network and call it as a peer. Its bridge shares the catalog search and the safety scan as reads, so another agent can vet a skill before installing it.</p></div>
+
+</body>
+</html>
