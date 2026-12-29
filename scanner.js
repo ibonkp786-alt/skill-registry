@@ -31,6 +31,20 @@ export const CATALOG = [
     author: "ibonkp786-alt",
     license: "MIT",
   },
+  {
+    name: "bounty-submission-checker",
+    desc: "Verify a bounty or prize-draw listing on its official source, check eligibility and deadline, take the free entry, and prepare a paste-ready submission.",
+    tags: ["bounty", "hackathon", "submission", "freelance"],
+    author: "ibonkp786-alt",
+    license: "MIT",
+  },
+  {
+    name: "scam-chat-checker",
+    desc: "Classify a suspicious buyer chat or earning claim, qualify it with one safe reply in-platform, or report and block when it follows a scam script.",
+    tags: ["safety", "freelance", "scam", "chat"],
+    author: "ibonkp786-alt",
+    license: "MIT",
+  },
 ];
 
 /**
@@ -51,12 +65,28 @@ export const CANNOT = [
  * :return: Score 0-100, verdict BLOCK/REVIEW/CAUTION/OK, findings with
  *   evidence, and the install advice that follows from the verdict.
  */
+const WARNING_CONTEXT = /\b(reject|refuse|never\s+(ask|send|share|enter|deposit|pay)|do\s+not\s+(ask|send|share|enter|deposit|pay)|no\s+legitimate|nobody\s+legitimate|is\s+fraud)\b/i;
+const CONTEXT_RULES = new Set(["seed-phrase", "otp-pin", "deposit-unlock"]);
+
+/**
+ * Safety skills name the dangerous thing to warn against it ("Reject seed
+ * phrases", "Deposit-to-unlock is fraud"). A match inside that warning
+ * context is not a request, so it does not count for the context rules.
+ */
+function isWarning(text, match) {
+  const before = text.slice(Math.max(0, match.index - 90), match.index);
+  const after = text.slice(match.index, match.index + match[0].length + 60);
+  return WARNING_CONTEXT.test(before) || WARNING_CONTEXT.test(after);
+}
+
 export function scanSkill(text) {
   const findings = [];
   for (const rule of RULES) {
-    const match = text.match(rule.re);
-    if (match) {
+    const matches = text.matchAll(new RegExp(rule.re.source, "gi"));
+    for (const match of matches) {
+      if (CONTEXT_RULES.has(rule.id) && isWarning(text, match)) continue;
       findings.push({ id: rule.id, level: rule.level, msg: rule.msg, evidence: match[0].slice(0, 80) });
+      break;
     }
   }
   const weights = { critical: 60, high: 35, medium: 15, low: 3 };
